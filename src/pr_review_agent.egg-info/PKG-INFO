@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: pr-review-agent
+Version: 0.1.0
+Summary: Local PR review assistant that summarizes commits, risks, dependencies, and review hotspots
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: requests>=2.31.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# PR Review Agent
+
+This project inspects a local Git repository, compares the current branch to a base branch, and produces a high-level pull request summary. It highlights:
+
+- business summary and PR description
+- suspicious security patterns and scan findings
+- libraries or dependencies introduced or changed
+- review hotspots by area such as UI, backend, pipeline, or database
+- a short podcast-style narration script
+
+It can optionally use a local Ollama model if one is installed and serving at `http://localhost:11434`.
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pr-review-agent --repo /path/to/repo --base main
+```
+
+## Local AI model integration
+
+If you want local LLM enhancement:
+
+```bash
+ollama serve
+ollama pull llama3.1:8b
+```
+
+Then run:
+
+```bash
+pr-review-agent --repo /path/to/repo --base main --use-llm
+```
+
+## Output
+
+The CLI writes a summary JSON and human-readable markdown report to the current directory by default.

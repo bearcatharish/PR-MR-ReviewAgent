@@ -1,0 +1,21 @@
+{
+  "summary": "This PR updates 1 files and focuses on general. The change set appears to be about Add PR review branch note.",
+  "base_ref": "main",
+  "changed_files": [
+    "README.md"
+  ],
+  "review_areas": [
+    "general"
+  ],
+  "important_libraries": [
+    "ollama"
+  ],
+  "security": {
+    "risk_signals": [],
+    "details": [],
+    "scan_status": "clean",
+    "summary": "No major red flags detected."
+  },
+  "podcast": "Host: This PR is focused on general, with the main story being Add PR review branch note. The change set introduces ollama. Security-wise, no major red flags detected. The short take: review the behavior, confirm dependency intent, and check the key integration points before merging.",
+  "llm_enabled": false
+}
